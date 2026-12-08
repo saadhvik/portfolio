@@ -82,10 +82,11 @@ export const projects: Project[] = [
       'Built BM25 and a dense bi-encoder (bge-small-en-v1.5), fused them with reciprocal-rank fusion, then re-ranked the top 50 with a biomedical cross-encoder (MedCPT).',
       'Fixed every setting before any run (RRF k = 60, depth 50, off-the-shelf models), scored both years, and ran paired randomization tests per patient.',
       'Tested a general-domain MS MARCO re-ranker as a control. It made results worse (−0.083 nDCG@10, p = 0.006): domain fit, not re-ranking itself, drives the gain.',
+      'LoRA-fine-tuned MedCPT (0.27% of parameters, one epoch on CPU) on 5,090 TREC 2021 pairs, with 15 held-out 2021 patients as a dev set and 2022 untouched. Against the same model and input without training: +0.017 nDCG@10 (27 better / 18 worse, p = 0.02), MRR 0.66 → 0.72. Against the original MedCPT run the gain is +0.024 but not significant (p = 0.14), so the headline stays 0.579.',
     ],
     outcome:
-      'nDCG@10 rose from 0.394 (BM25) to 0.579 on 50 TREC 2022 patients, better on 36 and worse on 13 (p = 0.0002); the 2021 topics show the same pattern. Caveats are in the README: the index is the judged pool rather than the full collection, so scores are not comparable to the TREC leaderboard, and exclusion criteria are not scored yet.',
-    stack: ['Python', 'rank-bm25', 'sentence-transformers', 'bge-small-en-v1.5', 'MedCPT', 'ClinicalTrials.gov API', 'pytest'],
+      'nDCG@10 rose from 0.394 (BM25) to 0.579 on 50 TREC 2022 patients, better on 36 and worse on 13 (p = 0.0002); the 2021 topics show the same pattern. Caveats are in the README: the index is the judged pool rather than the full collection, so scores are not comparable to the TREC leaderboard, and only the fine-tuning experiment reads exclusion criteria.',
+    stack: ['Python', 'rank-bm25', 'sentence-transformers', 'bge-small-en-v1.5', 'MedCPT', 'PEFT / LoRA', 'ClinicalTrials.gov API', 'pytest'],
     pipeline: [
       { stage: 'Patient note', detail: 'TREC CT topic' },
       { stage: 'BM25 + dense', detail: 'rank-bm25, bge-small-en-v1.5' },
