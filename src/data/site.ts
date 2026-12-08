@@ -53,42 +53,45 @@ export type Project = {
   stack: string[]
   /** System architecture, rendered as a flow diagram on the case-study page. */
   pipeline: { stage: string; detail: string }[]
+  /** Public source repository, shown on the case-study page. */
+  repo?: string
 }
 
 export const projects: Project[] = [
   {
     slug: 'clinical-trial-match',
-    name: 'Clinical Trial Match Prototype',
-    tagline: 'An explainable patient-to-trial matcher on live ClinicalTrials.gov data.',
+    name: 'Clinical Trial Match',
+    tagline: 'Patient-to-trial retrieval, scored against TREC expert eligibility judgments: +47% nDCG@10 over BM25.',
     year: '2026',
-    role: 'Sole engineer — data integration, matching logic, UI',
+    role: 'Sole engineer — retrieval, re-ranking, evaluation',
     category: 'ML Systems',
     featured: true,
     span: 8,
-    accentStat: { value: 'Live', label: 'ClinicalTrials.gov v2 data' },
+    repo: 'https://github.com/saadhvik/clinical-trial-match-rag',
+    accentStat: { value: '0.394 → 0.579', label: 'nDCG@10 vs BM25, 50 TREC 2022 patients (p < 0.001)' },
     stats: [
-      { value: '7', label: 'conditions queried live' },
-      { value: '≤105', label: 'recruiting trials per load' },
-      { value: '3', label: 'criteria checked per match' },
-      { value: 'p50–p99', label: 'latency tracked per stage' },
+      { value: '48.7K', label: 'ClinicalTrials.gov records indexed' },
+      { value: '+47%', label: 'nDCG@10 over BM25' },
+      { value: '0.446', label: 'P@10, eligible trials only' },
+      { value: '36 / 13', label: 'patients better / worse than BM25' },
     ],
     problem:
-      'Eligibility criteria on ClinicalTrials.gov are dense free text, which makes matching a patient to recruiting trials slow to do by hand. I wanted to see how far a transparent, explainable baseline could go before adding embeddings or an LLM.',
+      'Eligibility criteria are dense free text, so keyword search ranks trials poorly against a patient note. Most matching demos never say how good they are. I wanted a pipeline where every number is checked against medical assessors’ eligible / excluded / not-relevant labels from the TREC Clinical Trials track.',
     process: [
-      'Pulled recruiting and active trials live from the ClinicalTrials.gov v2 API across 7 conditions spanning oncology, autoimmune and renal disease, and parsed eligibility into diagnosis, mutation-profile and prior-therapy requirements.',
-      'Scored each patient–trial pair with token-overlap (Jaccard) similarity plus per-criterion checks, so every ranking shows which requirement matched and which did not.',
-      'Timed every pipeline stage (fetch, parse, match) and reported p50/p90/p99 latency, with explicit loading, empty and error states when the API fails.',
-      'Next: replace the overlap scorer with embedding retrieval and an LLM re-ranker, and measure both against a labelled set before claiming accuracy.',
+      'Pulled the 48,710 trials judged in TREC CT 2021 and 2022 from the ClinicalTrials.gov v2 API, splitting eligibility text into inclusion and exclusion criteria.',
+      'Built BM25 and a dense bi-encoder (bge-small-en-v1.5), fused them with reciprocal-rank fusion, then re-ranked the top 50 with a biomedical cross-encoder (MedCPT).',
+      'Fixed every setting before any run (RRF k = 60, depth 50, off-the-shelf models), scored both years, and ran paired randomization tests per patient.',
+      'Tested a general-domain MS MARCO re-ranker as a control. It made results worse (−0.083 nDCG@10, p = 0.006): domain fit, not re-ranking itself, drives the gain.',
     ],
     outcome:
-      'A working, explainable baseline on live trial data. It is deliberately a prototype: match quality has not been benchmarked yet, and that evaluation is the next step.',
-    stack: ['TypeScript', 'React', 'Vite', 'Tailwind CSS', 'ClinicalTrials.gov API'],
+      'nDCG@10 rose from 0.394 (BM25) to 0.579 on 50 TREC 2022 patients, better on 36 and worse on 13 (p = 0.0002); the 2021 topics show the same pattern. Caveats are in the README: the index is the judged pool rather than the full collection, so scores are not comparable to the TREC leaderboard, and exclusion criteria are not scored yet.',
+    stack: ['Python', 'rank-bm25', 'sentence-transformers', 'bge-small-en-v1.5', 'MedCPT', 'ClinicalTrials.gov API', 'pytest'],
     pipeline: [
-      { stage: 'ClinicalTrials.gov v2', detail: 'live recruiting trials, 7 conditions' },
-      { stage: 'Criteria parsing', detail: 'diagnosis, mutation, prior therapy' },
-      { stage: 'Overlap scoring', detail: 'Jaccard similarity per criterion' },
-      { stage: 'Ranked matches', detail: 'matched and unmatched criteria shown' },
-      { stage: 'Stage timing', detail: 'p50/p90/p99 latency' },
+      { stage: 'Patient note', detail: 'TREC CT topic' },
+      { stage: 'BM25 + dense', detail: 'rank-bm25, bge-small-en-v1.5' },
+      { stage: 'RRF fusion', detail: 'k = 60' },
+      { stage: 'MedCPT re-rank', detail: 'top 50, biomedical cross-encoder' },
+      { stage: 'Scored vs qrels', detail: 'nDCG@10, P@10, paired tests' },
     ],
   },
   {

@@ -5,7 +5,7 @@ import SplitText from '@/components/ui/SplitText'
 export const metadata: Metadata = {
   title: 'Work',
   description:
-    'Selected projects: a clinical-trial matching prototype, a governed dbt warehouse over 3.3M records, PyTorch physics surrogates, and hyperspectral classification research.',
+    'Selected projects: clinical-trial retrieval scored on TREC judgments, a governed dbt warehouse over 3.3M records, PyTorch physics surrogates, and hyperspectral classification research.',
   alternates: { canonical: '/work' },
 }
 

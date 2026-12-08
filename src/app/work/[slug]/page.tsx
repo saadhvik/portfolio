@@ -55,6 +55,20 @@ export default async function CaseStudy({ params }: Params) {
           <div className="col-span-12 md:col-span-3 md:col-start-10">
             <p className="label mb-2">Role</p>
             <p className="text-sm text-ink-muted">{project.role}</p>
+            {project.repo && (
+              <>
+                <p className="label mb-2 mt-6">Code</p>
+                <a
+                  href={project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline text-sm text-ink"
+                  data-cursor="hover"
+                >
+                  {project.repo.replace('https://', '')}
+                </a>
+              </>
+            )}
           </div>
         </div>
       </header>
