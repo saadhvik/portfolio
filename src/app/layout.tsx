@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     type: 'profile',
     title: `${profile.name} — ${profile.role}`,
     description:
-      '8 hours to sub-second. 60% fewer redundant records. 81% top-3 RAG accuracy. 3 publications, 2 patents. Available May 2026.',
+      '8 hours to sub-second. 60% fewer redundant records. 81% top-3 RAG accuracy. 3 publications, 2 patents. Available June 2027.',
     url: profile.siteUrl,
     siteName: profile.name,
     images: [{ url: '/og.png', width: 1200, height: 630, alt: profile.name }],

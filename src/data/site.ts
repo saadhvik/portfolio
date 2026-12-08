@@ -9,7 +9,7 @@ export const profile = {
   role: 'Data Scientist & ML Engineer',
   location: 'Cincinnati, OH',
   relocation: 'Open to relocation',
-  availability: 'Available May 2026',
+  availability: 'Available June 2027',
   // Display headline, split per line for the masked char reveal.
   headline: ['Turning raw signal', 'into decisions', 'people act on.'],
   subhead:

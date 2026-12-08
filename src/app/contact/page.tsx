@@ -8,7 +8,7 @@ import { profile } from '@/data/site'
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Available for full-time Data Scientist and ML Engineer roles from May 2026, and for internships before then. Replies within 24 hours.',
+    'Available for full-time AI Engineer and ML Engineer roles from June 2027. Replies within 24 hours.',
   alternates: { canonical: '/contact' },
 }
 
@@ -25,15 +25,15 @@ export default function ContactPage() {
       <p className="label mb-4">Contact</p>
       <SplitText
         as="h1"
-        lines={['Available', 'May 2026.']}
+        lines={['Available', 'June 2027.']}
         by="char"
         className="mb-6 font-display text-h1 font-medium text-ink"
       />
 
       <Reveal>
         <p className="mb-14 max-w-prose text-body text-ink-muted">
-          Open to full-time Data Scientist and ML Engineer roles from May 2026, and to internships
-          before then. Based in Cincinnati, OH and open to relocation. I reply within 24 hours.
+          Open to full-time AI Engineer and ML Engineer roles from June 2027. Based in
+          Cincinnati, OH and open to relocation. I reply within 24 hours.
         </p>
       </Reveal>
 
