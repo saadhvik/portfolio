@@ -9,7 +9,7 @@ import Reveal from '@/components/ui/Reveal'
  */
 const ITEMS = [
   { value: 8, prefix: '', suffix: 'h → <1s', label: 'Physics simulation runtime, via PyTorch surrogates' },
-  { value: 81, prefix: '', suffix: '%', label: 'Top-3 accuracy, 500 oncologist-reviewed cases' },
+  { value: 82, prefix: '−', suffix: '%', label: 'Attribution error vs last-touch, validated against ground truth' },
   { value: 60, prefix: '−', suffix: '%', label: 'Redundant records removed from procurement data' },
   { value: 5, prefix: '', suffix: '', label: 'Peer-reviewed publications and filed patents' },
 ]

@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: `%s — ${profile.shortName}`,
   },
   description:
-    'Data Scientist and MS CS candidate. Cut physics-simulation runtime from 8 hours to sub-second with PyTorch surrogates, removed 60% of redundant records at Infosys, shipped a RAG trial-matcher at 81% top-3 accuracy. 3 publications, 2 patents.',
+    'Data Scientist and MS CS candidate. Cut physics-simulation runtime from 8 hours to sub-second with PyTorch surrogates, removed 60% of redundant records at Infosys, compressed a CNN 7.5× to 0.83 MB for on-device inference. 3 publications, 2 patent applications.',
   authors: [{ name: profile.name }],
   keywords: [
     'Data Scientist', 'Machine Learning Engineer', 'PyTorch', 'RAG', 'MLOps',
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     type: 'profile',
     title: `${profile.name} — ${profile.role}`,
     description:
-      '8 hours to sub-second. 60% fewer redundant records. 81% top-3 RAG accuracy. 3 publications, 2 patents. Available June 2027.',
+      '8 hours to sub-second. 60% fewer redundant records. 7.5× model compression. 3 publications, 2 patent applications. Available June 2027.',
     url: profile.siteUrl,
     siteName: profile.name,
     images: [{ url: '/og.png', width: 1200, height: 630, alt: profile.name }],
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: `${profile.name} — ${profile.role}`,
-    description: '8h → sub-second. 81% top-3 RAG accuracy. 3 publications, 2 patents.',
+    description: '8h → sub-second. 7.5× model compression. 3 publications, 2 patent applications.',
     images: ['/og.png'],
   },
   // No canonical here on purpose. A canonical in the root layout is inherited

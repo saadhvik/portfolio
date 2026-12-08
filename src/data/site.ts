@@ -30,7 +30,7 @@ export const profile = {
 
 export const stats = [
   { value: 8, suffix: 'h → <1s', label: 'Physics simulation runtime', prefix: '' },
-  { value: 81, suffix: '%', label: 'Top-3 RAG match accuracy', prefix: '' },
+  { value: 82, suffix: '%', label: 'Less attribution error than last-touch', prefix: '−' },
   { value: 60, suffix: '%', label: 'Redundant records removed', prefix: '−' },
   { value: 5, suffix: '', label: 'Publications & patents', prefix: '' },
 ] as const
@@ -58,38 +58,37 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'clinical-trial-match',
-    name: 'Clinical Trial Match Engine',
-    tagline: 'RAG over 50,000+ trials, cutting a 4-hour manual search to 90 seconds.',
-    year: '2025',
-    role: 'Sole engineer — retrieval, ranking, deployment',
+    name: 'Clinical Trial Match Prototype',
+    tagline: 'An explainable patient-to-trial matcher on live ClinicalTrials.gov data.',
+    year: '2026',
+    role: 'Sole engineer — data integration, matching logic, UI',
     category: 'ML Systems',
     featured: true,
     span: 8,
-    accentStat: { value: '4h → 90s', label: 'per-patient match time' },
+    accentStat: { value: 'Live', label: 'ClinicalTrials.gov v2 data' },
     stats: [
-      { value: '81%', label: 'top-3 accuracy, 500 cases' },
-      { value: '+34%', label: 'retrieval precision vs BM25' },
-      { value: '<3s', label: 'response at 300+ req/day' },
-      { value: '50k+', label: 'trials indexed' },
+      { value: '7', label: 'conditions queried live' },
+      { value: '≤105', label: 'recruiting trials per load' },
+      { value: '3', label: 'criteria checked per match' },
+      { value: 'p50–p99', label: 'latency tracked per stage' },
     ],
     problem:
-      'Matching one patient to a clinical trial took a coordinator roughly four hours of manual reading across ClinicalTrials.gov. The bottleneck was not search — it was that eligibility criteria are dense free text that keyword search cannot rank meaningfully.',
+      'Eligibility criteria on ClinicalTrials.gov are dense free text, which makes matching a patient to recruiting trials slow to do by hand. I wanted to see how far a transparent, explainable baseline could go before adding embeddings or an LLM.',
     process: [
-      'Ingested 50,000+ ClinicalTrials.gov records and built a semantic vector index over eligibility criteria, with domain-specific medical chunking tuned to keep inclusion and exclusion clauses intact rather than splitting mid-criterion.',
-      'Layered GPT-4 re-ranking over the top-k vector candidates, prompted to justify each ranking against the patient profile so the output was auditable rather than a bare score.',
-      'Validated against oncologist-reviewed ground truth on 500 real cases, measuring top-3 accuracy rather than top-1 — three candidates is what a coordinator actually reviews.',
-      'Deployed as a FastAPI microservice on AWS Lambda with async job tracking, PostgreSQL result caching and CloudWatch monitoring.',
+      'Pulled recruiting and active trials live from the ClinicalTrials.gov v2 API across 7 conditions spanning oncology, autoimmune and renal disease, and parsed eligibility into diagnosis, mutation-profile and prior-therapy requirements.',
+      'Scored each patient–trial pair with token-overlap (Jaccard) similarity plus per-criterion checks, so every ranking shows which requirement matched and which did not.',
+      'Timed every pipeline stage (fetch, parse, match) and reported p50/p90/p99 latency, with explicit loading, empty and error states when the API fails.',
+      'Next: replace the overlap scorer with embedding retrieval and an LLM re-ranker, and measure both against a labelled set before claiming accuracy.',
     ],
     outcome:
-      '90 seconds per patient instead of four hours, at 81% top-3 accuracy against oncologist-reviewed ground truth. Retrieval precision came in 34% above a BM25 baseline, and the service holds sub-3s response at 300+ requests/day.',
-    stack: ['GPT-4', 'Vector search', 'FastAPI', 'AWS Lambda', 'PostgreSQL', 'CloudWatch', 'Python'],
+      'A working, explainable baseline on live trial data. It is deliberately a prototype: match quality has not been benchmarked yet, and that evaluation is the next step.',
+    stack: ['TypeScript', 'React', 'Vite', 'Tailwind CSS', 'ClinicalTrials.gov API'],
     pipeline: [
-      { stage: 'ClinicalTrials.gov', detail: '50,000+ raw trial records' },
-      { stage: 'Medical chunking', detail: 'inclusion/exclusion kept intact' },
-      { stage: 'Vector index', detail: 'semantic search over criteria' },
-      { stage: 'GPT-4 re-rank', detail: 'justified, auditable ordering' },
-      { stage: 'FastAPI on Lambda', detail: 'async jobs, Postgres cache' },
-      { stage: 'Top-3 matches', detail: '81% accuracy, under 3s' },
+      { stage: 'ClinicalTrials.gov v2', detail: 'live recruiting trials, 7 conditions' },
+      { stage: 'Criteria parsing', detail: 'diagnosis, mutation, prior therapy' },
+      { stage: 'Overlap scoring', detail: 'Jaccard similarity per criterion' },
+      { stage: 'Ranked matches', detail: 'matched and unmatched criteria shown' },
+      { stage: 'Stage timing', detail: 'p50/p90/p99 latency' },
     ],
   },
   {

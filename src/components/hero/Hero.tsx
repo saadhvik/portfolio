@@ -14,8 +14,8 @@ const HeroCanvas = dynamic(() => import('./HeroCanvas'), { ssr: false })
 /** Three numbers, all traceable to the résumé. Kept short enough to scan. */
 const HERO_PROOF = [
   { value: '8h → <1s', label: 'Simulation runtime' },
-  { value: '81%', label: 'Top-3 RAG accuracy' },
-  { value: '3 + 2', label: 'Publications, patents' },
+  { value: '7.5×', label: 'Model compression, 0.76 ms' },
+  { value: '3 + 2', label: 'Publications, patent filings' },
 ]
 
 export default function Hero() {

@@ -9,7 +9,7 @@ import { education, experience, profile, skillGroups } from '@/data/site'
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Data Scientist and MS Computer Science candidate at the University of Cincinnati. Surrogate modelling, RAG systems, hyperspectral ML and analytics engineering.',
+    'Data Scientist and MS Computer Science candidate at the University of Cincinnati. Surrogate modelling, LLM document extraction, hyperspectral ML and analytics engineering.',
   alternates: { canonical: '/about' },
 }
 
